@@ -65,9 +65,9 @@ void	set_env_var(t_env **env_list, char *key, char *value)
 		return ;
 	new_env->key = strdup(key);
 	if (value != NULL)
-		current->value = strdup(value);
+		new_env->value = strdup(value);
 	else
-		current->value = strdup("");
+		new_env->value = strdup("");
 	new_env->next = *env_list;
 	*env_list = new_env;
 }

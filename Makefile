@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/08 12:48:24 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/11 14:24:55 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,7 +38,8 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/pipeline_tokenizer.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/print_debug.c \
-			  $(SRCDIR)/utils.c
+			  $(SRCDIR)/utils.c \
+			  $(SRCDIR)/eof_check.c 
 
 # Library source files (without main.c for tests)
 LIB_SRCS	= $(SRCDIR)/lexer.c \
@@ -54,7 +55,8 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/print_debug.c \
 			  $(SRCDIR)/utils.c \
-			  $(SRCDIR)/env_utils.c
+			  $(SRCDIR)/env_utils.c \
+			  $(SRCDIR)/eof_check.c
 
 # Viewer source files
 VIEWER_SRCS	= $(SRCDIR)/viewer/viewer_main.c \

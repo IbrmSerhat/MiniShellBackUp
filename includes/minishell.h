@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/08 12:46:27 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/11 14:25:33 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,9 @@ typedef enum e_token_types
 	TOKEN_REDIRECT_IN,
 	TOKEN_REDIRECT_OUT,
 	TOKEN_APPEND,
-	TOKEN_HEREDOC
+	TOKEN_HEREDOC,
+	TOKEN_EOF,
+	TOKEN_EOF_QUOTE,
 }	t_token_types;
 
 /* Environment structure */
@@ -57,6 +59,7 @@ typedef struct s_token
 	t_token_types	type;
 	struct s_token	*prev;
 	struct s_token	*next;
+	
 }	t_token;
 
 /* Command structure */
@@ -80,6 +83,7 @@ typedef struct s_shell
 typedef struct s_pipeline
 {
 	t_token	**token_lists;  // Array of token list pointers
+	int		*heredoc_count; // Number of segments in the pipeline
 	int		count;          // Number of commands in pipeline
 }	t_pipeline;
 
@@ -134,7 +138,6 @@ void		print_pipeline_structure(t_pipeline *pipeline);
 
 /* token_classifier.c */
 void		classify_pipeline_tokens(t_pipeline *pipeline);
-void		print_classified_pipeline(t_pipeline *pipeline);
 
 /* print_debug.c */
 void		print_tokens(t_token *tokens);
@@ -157,9 +160,9 @@ void		set_env_var(t_env **env_list, char *key, char *value);
 void		process_and_display_input(char *input, t_env *env_list);
 void		print_stage_header(const char *stage_name, const char *description);
 void		print_original_tokens(t_token *tokens);
+void		print_classified_pipeline(t_pipeline *pipeline);
 
-
-/* Viewer main */
+/* eof_check */
 
 
 #endif
