@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   interactive_viewer.c                              :+:      :+:    :+:   */
+/*   interactive_viewer.c                               :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: iaktas <iaktas@student.42.fr>              +#+  +:+       +#+        */
+/*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/08/01 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/01 00:00:00 by iaktas           ###   ########.fr       */
+/*   Created: 2025/08/11 14:26:19 by iaktas            #+#    #+#             */
+/*   Updated: 2025/08/11 16:02:19 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -109,7 +109,10 @@ void	process_and_display_input(char *input, t_env *env_list)
 	print_original_tokens(tokens);
 
 	// Stage 2: EOF and EOF_QUOTE
-	
+	print_stage_header("STAGE 2:", "Mark all EOF Tokens");
+	mark_eof_tokens(tokens);
+	print_original_tokens(tokens);
+
 
 	// Stage 4: Variable expansion
 	print_stage_header("STAGE 4:", "Variable Expansion");

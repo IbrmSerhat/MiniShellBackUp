@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/08 12:03:28 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/08 12:03:32 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/11 15:44:02 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,7 +137,6 @@ int	main(void)
 	char	*input;
 	t_env	*env_list;
 
-	// Initialize environment
 	env_list = NULL;
 	init_env_from_environ(&env_list);
 
@@ -156,7 +155,6 @@ int	main(void)
 		if (strlen(input) > 0)
 			add_history(input);
 
-		// Handle special commands
 		if (strcmp(input, "exit") == 0 || strcmp(input, "quit") == 0)
 		{
 			free(input);

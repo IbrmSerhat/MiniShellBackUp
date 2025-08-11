@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 14:25:33 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/11 16:27:52 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -134,7 +134,7 @@ t_command	*pipe_parser(t_token *tokens);
 /* pipeline_tokenizer.c */
 t_pipeline	*split_by_pipes(t_token *tokens);
 void		free_pipeline(t_pipeline *pipeline);
-void		print_pipeline_structure(t_pipeline *pipeline);
+
 
 /* token_classifier.c */
 void		classify_pipeline_tokens(t_pipeline *pipeline);
@@ -161,8 +161,9 @@ void		process_and_display_input(char *input, t_env *env_list);
 void		print_stage_header(const char *stage_name, const char *description);
 void		print_original_tokens(t_token *tokens);
 void		print_classified_pipeline(t_pipeline *pipeline);
+void		print_pipeline_structure(t_pipeline *pipeline);
 
 /* eof_check */
-
+void	mark_eof_tokens(t_token *tokens);
 
 #endif
