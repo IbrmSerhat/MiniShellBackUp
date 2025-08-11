@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/08 12:52:39 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/11 19:24:44 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -146,7 +146,7 @@ static t_token_types	get_advanced_token_type(char *str)
 	else if (ft_strncmp(str, ">", 2) == 0)
 		return (TOKEN_REDIRECT_OUT);
 	else
-		return (TOKEN_NONE);  // Changed to TOKEN_NONE as per your specification
+		return (TOKEN_NONE);
 }
 
 t_token	*advanced_lexer(char *input)
