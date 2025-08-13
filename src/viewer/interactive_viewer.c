@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 14:26:19 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/13 12:03:38 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/13 15:57:37 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -137,6 +137,12 @@ void	process_and_display_input(char *input, t_env *env_list)
 	remove_quotes_from_tokens(tokens);
 	print_original_tokens(tokens);
 
+	// Before Final Stage For Redirect
+	print_stage_header("BEFORE FINAL:", "ReDirect Check");
+	if (check_redirects(tokens))
+	{
+		printf("HATTTAAA HATTAAA LAN HATTAAA");
+	}
 
 	// Pipeline Stage: Token list separation
 	print_stage_header("PIPELINE STAGE:", "Token List Separation by Pipes");
@@ -149,10 +155,14 @@ void	process_and_display_input(char *input, t_env *env_list)
 	}
 	print_pipeline_structure(pipeline);
 
+	
+
 	// Final Stage: Token classification
 	print_stage_header("FINAL STAGE:", "Token Classification (CMD/ARG/FILE)");
 	classify_pipeline_tokens(pipeline);
 	print_classified_pipeline(pipeline);
+
+	
 
 	// Cleanup
 	free_tokens(tokens);

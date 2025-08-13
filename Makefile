@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/13 15:49:59 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/13 16:07:02 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -38,7 +38,8 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/utils.c \
 			  $(SRCDIR)/eof_check.c \
-			  $(SRCDIR)/syntax_check.c 
+			  $(SRCDIR)/syntax_check.c \
+			  $(SRCDIR)/check_redirects.c
 
 
 # Library source files (without main.c for tests)
@@ -55,7 +56,8 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/utils.c \
 			  $(SRCDIR)/env_utils.c \
 			  $(SRCDIR)/eof_check.c \
-			  $(SRCDIR)/syntax_check.c
+			  $(SRCDIR)/syntax_check.c \
+			  $(SRCDIR)/check_redirects.c
 
 # Viewer source files
 VIEWER_SRCS	= $(SRCDIR)/viewer/viewer_main.c \
