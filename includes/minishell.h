@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 16:27:52 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/13 12:40:14 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -165,5 +165,8 @@ void		print_pipeline_structure(t_pipeline *pipeline);
 
 /* eof_check */
 void	mark_eof_tokens(t_token *tokens);
+
+/* Syntax Check */
+int		syntax_check(char *input);
 
 #endif

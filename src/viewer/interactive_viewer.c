@@ -6,11 +6,12 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 14:26:19 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 16:02:19 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/13 12:03:38 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../includes/minishell.h"
+#include <stdio.h>
 
 void	print_stage_header(const char *stage_name, const char *description)
 {
@@ -98,7 +99,14 @@ void	process_and_display_input(char *input, t_env *env_list)
 	printf("\n🚀 PROCESSING INPUT: \"%s\"\n", input);
 	printf("═══════════════════════════════════════════════════════════════════\n");
 
-	// Stage 1: Advanced lexer
+	// Stage 1: Syntax Check
+	print_stage_header("STAGE 2:", "Syntax Check");
+	if (!syntax_check(input))
+	{
+		printf("HATAAA HATAAA SERHATIN HATASII");
+	}
+
+	// Stage 2: Advanced lexer
 	print_stage_header("STAGE 1:", "Advanced Lexing");
 	tokens = advanced_lexer(input);
 	if (!tokens)
@@ -108,8 +116,8 @@ void	process_and_display_input(char *input, t_env *env_list)
 	}
 	print_original_tokens(tokens);
 
-	// Stage 2: EOF and EOF_QUOTE
-	print_stage_header("STAGE 2:", "Mark all EOF Tokens");
+	// Stage 3: EOF and EOF_QUOTE
+	print_stage_header("STAGE 3:", "Mark all EOF Tokens");
 	mark_eof_tokens(tokens);
 	print_original_tokens(tokens);
 

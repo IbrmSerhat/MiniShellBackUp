@@ -5,12 +5,12 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/01 12:22:54 by iaktas           ###   ########.fr       */
+/*   Created: 2025/08/13 11:51:34 by iaktas            #+#    #+#             */
+/*   Updated: 2025/08/13 11:52:03 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../includes/minishell.h"
+#include "../../includes/minishell.h"
 
 static char	*get_token_type_name(t_token_types type)
 {
