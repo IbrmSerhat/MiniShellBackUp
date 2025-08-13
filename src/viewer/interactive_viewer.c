@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 14:26:19 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/13 15:57:37 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/13 16:12:36 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,9 @@ void	process_and_display_input(char *input, t_env *env_list)
 {
 	t_token		*tokens;
 	t_pipeline	*pipeline;
+	int			hata;
 
+	hata = 0;
 	if (!input || !*input)
 		return;
 
@@ -104,6 +106,7 @@ void	process_and_display_input(char *input, t_env *env_list)
 	if (!syntax_check(input))
 	{
 		printf("HATAAA HATAAA SERHATIN HATASII");
+		hata = 1;
 	}
 
 	// Stage 2: Advanced lexer
@@ -139,7 +142,7 @@ void	process_and_display_input(char *input, t_env *env_list)
 
 	// Before Final Stage For Redirect
 	print_stage_header("BEFORE FINAL:", "ReDirect Check");
-	if (check_redirects(tokens))
+	if (!check_redirects(tokens))
 	{
 		printf("HATTTAAA HATTAAA LAN HATTAAA");
 	}
@@ -150,6 +153,7 @@ void	process_and_display_input(char *input, t_env *env_list)
 	if (!pipeline)
 	{
 		printf("❌ Pipeline tokenizer failed!\n");
+		hata = 2;
 		free_tokens(tokens);
 		return;
 	}
@@ -163,6 +167,17 @@ void	process_and_display_input(char *input, t_env *env_list)
 	print_classified_pipeline(pipeline);
 
 	
+	if (hata = 1)
+	{
+		printf("Tırnak hatasssııı \" \" ");
+		printf("HATAAA HATAAA SERHATIN HATASII");
+	}
+	else if (hata = 2)
+	{
+		printf("Heredoc heredoc yan yana heredoc hatasssııı \" \" ");
+		printf("HATAAA HATAAA SERHATIN HATASII");
+	}
+
 
 	// Cleanup
 	free_tokens(tokens);
