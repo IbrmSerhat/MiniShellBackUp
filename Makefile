@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/15 14:06:39 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/15 15:23:31 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -30,6 +30,7 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/advanced_lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer.c \
 			  $(SRCDIR)/improved_expander.c \
+			  $(SRCDIR)/improved_expander_utils.c \
 			  $(SRCDIR)/post_expander.c \
 			  $(SRCDIR)/quote_remover.c \
 			  $(SRCDIR)/parser.c \
@@ -49,6 +50,7 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/advanced_lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer.c \
 			  $(SRCDIR)/improved_expander.c \
+			  $(SRCDIR)/improved_expander_utils.c \
 			  $(SRCDIR)/post_expander.c \
 			  $(SRCDIR)/quote_remover.c \
 			  $(SRCDIR)/parser.c \
@@ -68,6 +70,7 @@ NORM_FILES = src/advanced_lexer.c \
 			 src/env_utils.c \
 			 src/eof_check.c \
 			 src/improved_expander.c \
+			 src/improved_expander_utils.c \
 			 src/lexer.c \
 			 src/parser.c \
 			 src/pipeline_tokenizer.c \

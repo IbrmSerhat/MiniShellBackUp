@@ -38,27 +38,33 @@ void	init_env_from_environ(t_env **env_list)
 	}
 }
 
-void	set_env_var(t_env **env_list, char *key, char *value)
+static void	update_existing_env(t_env *current, char *value)
+{
+	free(current->value);
+	if (value != NULL)
+		current->value = strdup(value);
+	else
+		current->value = strdup("");
+}
+
+static t_env	*find_env_var(t_env *env_list, char *key)
 {
 	t_env	*current;
-	t_env	*new_env;
 
-	if (!env_list || !key)
-		return ;
-	current = *env_list;
+	current = env_list;
 	while (current)
 	{
 		if (strcmp(current->key, key) == 0)
-		{
-			free(current->value);
-			if (value != NULL)
-				current->value = strdup(value);
-			else
-				current->value = strdup("");
-			return ;
-		}
+			return (current);
 		current = current->next;
 	}
+	return (NULL);
+}
+
+static void	create_new_env_var(t_env **env_list, char *key, char *value)
+{
+	t_env	*new_env;
+
 	new_env = malloc(sizeof(t_env));
 	if (!new_env)
 		return ;
@@ -69,4 +75,19 @@ void	set_env_var(t_env **env_list, char *key, char *value)
 		new_env->value = strdup("");
 	new_env->next = *env_list;
 	*env_list = new_env;
+}
+
+void	set_env_var(t_env **env_list, char *key, char *value)
+{
+	t_env	*found;
+
+	if (!env_list || !key)
+		return ;
+	found = find_env_var(*env_list, key);
+	if (found)
+	{
+		update_existing_env(found, value);
+		return ;
+	}
+	create_new_env_var(env_list, key, value);
 }

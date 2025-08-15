@@ -6,131 +6,92 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/15 12:54:30 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 15:24:20 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
-static int	is_valid_var_char(char c)
+static char	*append_char_to_result(char *result, char c)
 {
-	return (ft_isalnum(c) || c == '_');
+	char	*temp;
+	int		j;
+
+	temp = malloc(ft_strlen(result) + 2);
+	if (!temp)
+	{
+		free(result);
+		return (NULL);
+	}
+	ft_strlcpy(temp, result, ft_strlen(result) + 1);
+	j = ft_strlen(temp);
+	temp[j] = c;
+	temp[j + 1] = '\0';
+	free(result);
+	return (temp);
 }
 
-static char	*extract_var_name(char *str, int start, int *end)
+static char	*process_variable_expansion(char *content, char *result,
+		t_env *env, int *i)
 {
-	int		i;
 	char	*var_name;
-	int		len;
+	char	*var_value;
+	char	*temp;
+	int		var_end;
 
-	i = start;
-	while (str[i] && is_valid_var_char(str[i]))
-		i++;
-	*end = i;
-	len = i - start;
-	if (len == 0)
-		return (NULL);
-	var_name = malloc(len + 1);
-	if (!var_name)
-		return (NULL);
-	ft_strlcpy(var_name, str + start, len + 1);
-	return (var_name);
+	var_name = extract_var_name(content, *i + 1, &var_end);
+	var_value = get_var_value(var_name, env);
+	temp = ft_strjoin(result, var_value);
+	free(result);
+	free(var_name);
+	free(var_value);
+	*i = var_end;
+	return (temp);
 }
 
-static char	*get_var_value(char *var_name, t_env *env)
+static char	*process_character(char *content, char *result, t_env *env, int *i)
 {
-	char	*value;
+	int	quotes[2];
 
-	if (!var_name)
-		return (ft_strdup(""));
-	value = get_env_value(env, var_name);
-	if (value)
-		return (ft_strdup(value));
-	return (ft_strdup(""));
+	quotes[0] = 0;
+	quotes[1] = 0;
+	if (content[*i] == '"' && !quotes[0])
+	{
+		quotes[1] = !quotes[1];
+		result = append_char_to_result(result, content[*i]);
+		(*i)++;
+	}
+	else if (content[*i] == '\'' && !quotes[1])
+	{
+		quotes[0] = !quotes[0];
+		result = append_char_to_result(result, content[*i]);
+		(*i)++;
+	}
+	else if (content[*i] == '$' && !quotes[0]
+		&& content[*i + 1] && is_valid_var_char(content[*i + 1]))
+		result = process_variable_expansion(content, result, env, i);
+	else
+	{
+		result = append_char_to_result(result, content[*i]);
+		(*i)++;
+	}
+	return (result);
 }
 
 static char	*expand_variables_only(char *content, t_env *env)
 {
 	char	*result;
-	char	*temp;
-	char	*var_name;
-	char	*var_value;
 	int		i;
-	int		j;
-	int		var_end;
-	int		in_single_quotes;
-	int		in_double_quotes;
 
 	result = ft_strdup("");
 	if (!result)
 		return (NULL);
 	i = 0;
-	in_single_quotes = 0;
-	in_double_quotes = 0;
 	while (content[i])
 	{
-		if (content[i] == '"' && !in_single_quotes)
-		{
-			in_double_quotes = !in_double_quotes;
-			temp = malloc(ft_strlen(result) + 2);
-			if (!temp)
-			{
-				free(result);
-				return (NULL);
-			}
-			ft_strlcpy(temp, result, ft_strlen(result) + 1);
-			j = ft_strlen(temp);
-			temp[j] = content[i];
-			temp[j + 1] = '\0';
-			free(result);
-			result = temp;
-			i++;
-		}
-		else if (content[i] == '\'' && !in_double_quotes)
-		{
-			in_single_quotes = !in_single_quotes;
-			temp = malloc(ft_strlen(result) + 2);
-			if (!temp)
-			{
-				free(result);
-				return (NULL);
-			}
-			ft_strlcpy(temp, result, ft_strlen(result) + 1);
-			j = ft_strlen(temp);
-			temp[j] = content[i];
-			temp[j + 1] = '\0';
-			free(result);
-			result = temp;
-			i++;
-		}
-		else if (content[i] == '$' && !in_single_quotes
-			&& content[i + 1] && is_valid_var_char(content[i + 1]))
-		{
-			var_name = extract_var_name(content, i + 1, &var_end);
-			var_value = get_var_value(var_name, env);
-			temp = ft_strjoin(result, var_value);
-			free(result);
-			free(var_name);
-			free(var_value);
-			result = temp;
-			i = var_end;
-		}
-		else
-		{
-			temp = malloc(ft_strlen(result) + 2);
-			if (!temp)
-			{
-				free(result);
-				return (NULL);
-			}
-			ft_strlcpy(temp, result, ft_strlen(result) + 1);
-			j = ft_strlen(temp);
-			temp[j] = content[i];
-			temp[j + 1] = '\0';
-			free(result);
-			result = temp;
-			i++;
-		}
+		result = process_character(content, result, env, &i);
+		if (!result)
+			return (NULL);
 	}
 	return (result);
 }

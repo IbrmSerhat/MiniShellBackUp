@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/15 14:45:06 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 15:22:29 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -174,5 +174,10 @@ t_token_types	get_advanced_token_type(char *str);
 char	*extract_quoted_string(char *input, int *i);
 char	*extract_word_until_delimiter(char *input, int *i);
 char	*extract_operator(char *input, int *i);
+
+/* improved_expander_utils.c */
+int	is_valid_var_char(char c);
+char	*extract_var_name(char *str, int start, int *end);
+char	*get_var_value(char *var_name, t_env *env);
 
 #endif
