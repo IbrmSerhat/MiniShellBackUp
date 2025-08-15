@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/15 15:22:29 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 16:56:26 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,8 +98,10 @@ void	shell_loop(t_shell *shell);
 /* lexer.c */
 t_token	*lexer(char *input);
 void	free_tokens(t_token *tokens);
-t_token	*create_token(char *content, t_token_types type);
 void	add_token_to_list(t_token **head, t_token *new_token);
+
+/* lexer_utils.c */
+t_token	*create_token(char *content, t_token_types type);
 
 /* advanced_lexer_utils.c */
 int		is_whitespace(char c);
@@ -122,6 +124,8 @@ void	remove_quotes_from_tokens(t_token *tokens);
 
 /* parser.c */
 t_command	*parser(t_token *tokens);
+
+/* parser_utils.c */
 void		free_commands(t_command *cmd_list);
 
 /* pipe_parser.c */

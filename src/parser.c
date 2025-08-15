@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 16:09:57 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 16:54:17 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -70,15 +70,9 @@ static char	**parse_arguments(t_token **tokens)
 	return (args);
 }
 
-t_command	*parser(t_token *tokens)
+t_command	*parser_loop(t_token *tokens, t_command *head,
+	t_command *current, t_command	*new_cmd)
 {
-	t_command	*head;
-	t_command	*current;
-	t_command	*new_cmd;
-
-	if (!tokens)
-		return (NULL);
-	head = NULL;
 	while (tokens)
 	{
 		new_cmd = create_command();
@@ -103,20 +97,16 @@ t_command	*parser(t_token *tokens)
 	return (head);
 }
 
-void	free_commands(t_command *cmd_list)
+t_command	*parser(t_token *tokens)
 {
-	t_command	*temp;
+	t_command	*head;
+	t_command	*current;
+	t_command	*new_cmd;
 
-	while (cmd_list)
-	{
-		temp = cmd_list;
-		cmd_list = cmd_list->next;
-		if (temp->arguments)
-			free_array(temp->arguments);
-		if (temp->input_file)
-			free(temp->input_file);
-		if (temp->output_file)
-			free(temp->output_file);
-		free(temp);
-	}
+	if (!tokens)
+		return (NULL);
+	head = NULL;
+	current = NULL;
+	new_cmd = NULL;
+	return (parser_loop(tokens, head, current, new_cmd));
 }

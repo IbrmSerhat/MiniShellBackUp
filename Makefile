@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/15 15:23:31 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/15 16:55:08 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,7 @@ TESTOBJDIR	= $(TESTDIR)/obj
 # Source files
 SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/lexer.c \
+			  $(SRCDIR)/lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer.c \
 			  $(SRCDIR)/improved_expander.c \
@@ -34,6 +35,7 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/post_expander.c \
 			  $(SRCDIR)/quote_remover.c \
 			  $(SRCDIR)/parser.c \
+			  $(SRCDIR)/parser_utils.c \
 			  $(SRCDIR)/pipeline_tokenizer.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/utils.c \
@@ -47,6 +49,7 @@ SRCS		= $(SRCDIR)/main.c \
 
 # Library source files (without main.c for tests)
 LIB_SRCS	= $(SRCDIR)/lexer.c \
+			  $(SRCDIR)/lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer.c \
 			  $(SRCDIR)/improved_expander.c \
@@ -54,6 +57,7 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/post_expander.c \
 			  $(SRCDIR)/quote_remover.c \
 			  $(SRCDIR)/parser.c \
+			  $(SRCDIR)/parser_utils.c \
 			  $(SRCDIR)/pipeline_tokenizer.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/utils.c \
@@ -72,7 +76,9 @@ NORM_FILES = src/advanced_lexer.c \
 			 src/improved_expander.c \
 			 src/improved_expander_utils.c \
 			 src/lexer.c \
+			 src/lexer_utils.c \
 			 src/parser.c \
+			 src/parser_utils.c \
 			 src/pipeline_tokenizer.c \
 			 src/post_expander.c \
 			 src/quote_remover.c \
