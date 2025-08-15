@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/15 12:52:29 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 14:45:06 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -171,5 +171,8 @@ int		check_redirects(t_token *tokens);
 /* Advanced Lexer Utils TWO*/
 int		find_quote_end(char *input, int start, char quote_char);
 t_token_types	get_advanced_token_type(char *str);
+char	*extract_quoted_string(char *input, int *i);
+char	*extract_word_until_delimiter(char *input, int *i);
+char	*extract_operator(char *input, int *i);
 
 #endif

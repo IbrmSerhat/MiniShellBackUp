@@ -6,11 +6,21 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/13 15:56:48 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/15 12:34:03 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 14:52:58 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
+
+static int	is_special_operator(t_token_types type)
+{
+	if (type == TOKEN_REDIRECT_IN
+		|| type == TOKEN_REDIRECT_OUT
+		|| type == TOKEN_APPEND
+		|| type == TOKEN_HEREDOC)
+		return (1);
+	return (0);
+}
 
 int	check_redirects(t_token *tokens)
 {
@@ -28,15 +38,9 @@ int	check_redirects(t_token *tokens)
 	current = tokens;
 	while (current)
 	{
-		if (current->type == TOKEN_REDIRECT_IN
-			|| current->type == TOKEN_REDIRECT_OUT
-			|| current->type == TOKEN_APPEND
-			|| current->type == TOKEN_HEREDOC)
+		if (is_special_operator(current->type))
 		{
-			if (current->next && (current->next->type == TOKEN_REDIRECT_IN
-					|| current->next->type == TOKEN_REDIRECT_OUT
-					|| current->next->type == TOKEN_APPEND
-					|| current->next->type == TOKEN_HEREDOC))
+			if (current->next && is_special_operator(current->next->type))
 				return (0);
 		}
 		current = current->next;

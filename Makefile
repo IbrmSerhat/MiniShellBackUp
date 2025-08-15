@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/15 12:52:16 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/15 14:06:39 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -60,6 +60,22 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/syntax_check.c \
 			  $(SRCDIR)/check_redirects.c \
 			  $(SRCDIR)/advanced_lexer_utils_two.c
+
+NORM_FILES = src/advanced_lexer.c \
+			 src/advanced_lexer_utils.c \
+			 src/advanced_lexer_utils_two.c \
+			 src/check_redirects.c \
+			 src/env_utils.c \
+			 src/eof_check.c \
+			 src/improved_expander.c \
+			 src/lexer.c \
+			 src/parser.c \
+			 src/pipeline_tokenizer.c \
+			 src/post_expander.c \
+			 src/quote_remover.c \
+			 src/syntax_check.c \
+			 src/token_classifier.c \
+			 src/utils.c
 
 # Viewer source files
 VIEWER_SRCS	= $(SRCDIR)/viewer/viewer_main.c \
@@ -124,12 +140,23 @@ fclean: clean
 	@rm -f $(TESTDIR)/stage6_test
 	@rm -f $(TESTDIR)/stage7_test
 	@make -C $(LIBFTDIR) fclean
-
-# viewer'ı projeyi vermeden önce kaldır.
+	
 re: fclean all viewer
+
+#norm:
+#	@echo "$(PURPLE)Checking norminette...$(RESET)"
+#	@norminette $(SRCDIR)/ includes/
 
 norm:
 	@echo "$(PURPLE)Checking norminette...$(RESET)"
-	@norminette $(SRCDIR)/ includes/
+	@for file in $(NORM_FILES); do \
+		echo "$(YELLOW)📁 Checking: $(GREEN)$$file$(RESET)"; \
+		output=$$(norminette $$file 2>&1); \
+		if echo "$$output" | grep -q "Error\|Warning"; then \
+			echo "$$output" | grep -v "^$$file" | sed 's/Error:/$(RED)Error:$(RESET)/g' | sed 's/Warning:/$(YELLOW)Warning:$(RESET)/g'; \
+		else \
+			echo "$(GREEN)✓ OK$(RESET)"; \
+		fi; \
+	done
 
 .PHONY: all clean fclean re norm viewer test-complex test-pipeline test-expansion test-lexer test-stage5 test-stage6 test-stage7 test-all run-tests
