@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/11 14:26:19 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/13 16:12:36 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 12:51:50 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -157,7 +157,7 @@ void	process_and_display_input(char *input, t_env *env_list)
 		free_tokens(tokens);
 		return;
 	}
-	print_pipeline_structure(pipeline);
+	print_classified_pipeline(pipeline);
 
 	
 
@@ -167,15 +167,15 @@ void	process_and_display_input(char *input, t_env *env_list)
 	print_classified_pipeline(pipeline);
 
 	
-	if (hata = 1)
+	if (hata == 1)
 	{
 		printf("Tırnak hatasssııı \" \" ");
-		printf("HATAAA HATAAA SERHATIN HATASII");
+		printf("❌ ❌ ❌ HATAAA HATAAA SERHATIN HATASII");
 	}
-	else if (hata = 2)
+	else if (hata == 2)
 	{
 		printf("Heredoc heredoc yan yana heredoc hatasssııı \" \" ");
-		printf("HATAAA HATAAA SERHATIN HATASII");
+		printf("❌ ❌ ❌ HATAAA HATAAA SERHATIN HATASII");
 	}
 
 

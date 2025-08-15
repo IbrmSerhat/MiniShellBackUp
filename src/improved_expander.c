@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 16:27:21 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 12:54:30 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -103,7 +103,8 @@ static char	*expand_variables_only(char *content, t_env *env)
 			result = temp;
 			i++;
 		}
-		else if (content[i] == '$' && !in_single_quotes && content[i + 1] && is_valid_var_char(content[i + 1]))
+		else if (content[i] == '$' && !in_single_quotes
+			&& content[i + 1] && is_valid_var_char(content[i + 1]))
 		{
 			var_name = extract_var_name(content, i + 1, &var_end);
 			var_value = get_var_value(var_name, env);
@@ -131,7 +132,6 @@ static char	*expand_variables_only(char *content, t_env *env)
 			i++;
 		}
 	}
-	
 	return (result);
 }
 
@@ -155,84 +155,3 @@ void	improved_expand_tokens(t_token *tokens, t_env *env)
 		current = current->next;
 	}
 }
-
-void	print_pipeline_structure(t_pipeline *pipeline)
-{
-	int	i;
-
-	if (!pipeline)
-	{
-		printf("❌ Pipeline is NULL\n");
-		return;
-	}
-	printf("\n🔗 PIPELINE STRUCTURE ANALYSIS:\n");
-	printf("═══════════════════════════════════════════════════════════════\n");
-	printf("📊 Total pipe operators found: %d\n", pipeline->count - 1);
-	printf("📊 Total command segments: %d\n", pipeline->count);
-	printf("═══════════════════════════════════════════════════════════════\n");
-
-	for (i = 0; i < pipeline->count; i++)
-	{
-		printf("\n🏷️  TOKEN LIST [%d]:\n", i);
-		printf("─────────────────────────────────────────────────────────────\n");
-		
-		if (pipeline->token_lists[i])
-		{
-			t_token *current = pipeline->token_lists[i];
-			int token_count = 0;
-			
-			printf("┌─────┬─────────────────┬────────────────────────────────────────┐\n");
-			printf("│ No. │ Type            │ Content                                │\n");
-			printf("├─────┼─────────────────┼────────────────────────────────────────┤\n");
-			
-			while (current)
-			{
-				char *type_str;
-				char content_display[37];
-				
-				// Get type string
-				if (current->type == TOKEN_NONE)
-					type_str = "NONE";
-				else if (current->type == TOKEN_REDIRECT_IN)
-					type_str = "RED_L";
-				else if (current->type == TOKEN_REDIRECT_OUT)
-					type_str = "REDIRECT_OUT";
-				else if (current->type == TOKEN_APPEND)
-					type_str = "APPEND";
-				else if (current->type == TOKEN_HEREDOC)
-					type_str = "HEREDOC";
-				else
-					type_str = "OTHER";
-
-				// Prepare content display
-				if (!current->content || current->content[0] == '\0')
-					snprintf(content_display, 37, "<empty>");
-				else if (strlen(current->content) > 35)
-				{
-					strncpy(content_display, current->content, 32);
-					content_display[32] = '.';
-					content_display[33] = '.';
-					content_display[34] = '.';
-					content_display[35] = '\0';
-				}
-				else
-					strncpy(content_display, current->content, 36);
-
-				printf("│ %-3d │ %-15s │ %-38s │\n", token_count + 1, type_str, content_display);
-				current = current->next;
-				token_count++;
-			}
-			
-			printf("└─────┴─────────────────┴────────────────────────────────────────┘\n");
-			printf("📊 Tokens in this segment: %d\n", token_count);
-		}
-		else
-		{
-			printf("⚠️  This segment is empty (NULL)\n");
-		}
-	}
-	
-	printf("\n═══════════════════════════════════════════════════════════════\n");
-	printf("✅ Pipeline analysis completed!\n");
-}
-

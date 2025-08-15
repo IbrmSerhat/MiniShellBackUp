@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/13 16:05:25 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 12:52:29 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -111,10 +111,6 @@ int		skip_whitespace(char *input, int *i);
 /* advanced_lexer.c */
 t_token	*advanced_lexer(char *input);
 
-/* expander.c */
-char	*expand_token_content(char *content, t_env *env);
-void	expand_tokens(t_token *tokens, t_env *env);
-
 /* improved_expander.c */
 void	improved_expand_tokens(t_token *tokens, t_env *env);
 
@@ -171,5 +167,9 @@ int		syntax_check(char *input);
 
 /* Redirects Check */
 int		check_redirects(t_token *tokens);
+
+/* Advanced Lexer Utils TWO*/
+int		find_quote_end(char *input, int start, char quote_char);
+t_token_types	get_advanced_token_type(char *str);
 
 #endif

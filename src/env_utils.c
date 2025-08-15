@@ -12,8 +12,7 @@
 
 #include "../includes/minishell.h"
 
-//bunun ne olduğunu ve neden burda olduğunu çözmek gerek
-extern	char **environ;
+extern char	**environ;
 
 void	init_env_from_environ(t_env **env_list)
 {

@@ -90,7 +90,8 @@ t_pipeline	*split_by_pipes(t_token *tokens)
 		if (current->type == TOKEN_PIPE)
 			segment_index++;
 		else
-			add_token_to_segment(&pipeline->token_lists[segment_index], current);
+			add_token_to_segment(&pipeline->token_lists[segment_index],
+				current);
 		current = current->next;
 	}
 	return (pipeline);

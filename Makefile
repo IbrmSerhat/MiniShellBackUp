@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/13 16:07:02 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/15 12:52:16 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -29,7 +29,6 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/advanced_lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer.c \
-			  $(SRCDIR)/expander.c \
 			  $(SRCDIR)/improved_expander.c \
 			  $(SRCDIR)/post_expander.c \
 			  $(SRCDIR)/quote_remover.c \
@@ -39,14 +38,16 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/utils.c \
 			  $(SRCDIR)/eof_check.c \
 			  $(SRCDIR)/syntax_check.c \
-			  $(SRCDIR)/check_redirects.c
+			  $(SRCDIR)/check_redirects.c \
+			  $(SRCDIR)/advanced_lexer_utils_two.c \
+			  $(SRCDIR)/viewer/interactive_viewer.c \
+			  $(SRCDIR)/viewer/print_debug.c
 
 
 # Library source files (without main.c for tests)
 LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/advanced_lexer_utils.c \
 			  $(SRCDIR)/advanced_lexer.c \
-			  $(SRCDIR)/expander.c \
 			  $(SRCDIR)/improved_expander.c \
 			  $(SRCDIR)/post_expander.c \
 			  $(SRCDIR)/quote_remover.c \
@@ -57,7 +58,8 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/env_utils.c \
 			  $(SRCDIR)/eof_check.c \
 			  $(SRCDIR)/syntax_check.c \
-			  $(SRCDIR)/check_redirects.c
+			  $(SRCDIR)/check_redirects.c \
+			  $(SRCDIR)/advanced_lexer_utils_two.c
 
 # Viewer source files
 VIEWER_SRCS	= $(SRCDIR)/viewer/viewer_main.c \

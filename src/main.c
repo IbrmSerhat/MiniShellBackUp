@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 16:09:19 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/15 12:46:31 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,7 +39,7 @@ void	shell_loop(t_shell *shell)
 				free_tokens(tokens);
 				return ;
 			}
-			print_pipeline_structure(pipeline);
+			print_classified_pipeline(pipeline);
 		}
 		free(input);
 	}
