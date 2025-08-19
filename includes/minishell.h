@@ -6,7 +6,7 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/15 16:56:26 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/17 17:11:47 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -145,12 +145,7 @@ void		print_commands(t_command *cmd_list);
 void		print_parsed_input(t_token *tokens, t_command *cmd_list);
 
 /* utils.c */
-t_env		*copy_env(char **envp);
 void		free_array(char **array);
-void		free_env_list(t_env *env);
-char		*get_env_value(t_env *env, char *key);
-void		set_env_value(t_env **env, char *key, char *value);
-void		print_env(t_env *env);
 
 /* Environment utils */
 void		init_env_from_environ(t_env **env_list);
@@ -183,5 +178,21 @@ char	*extract_operator(char *input, int *i);
 int	is_valid_var_char(char c);
 char	*extract_var_name(char *str, int start, int *end);
 char	*get_var_value(char *var_name, t_env *env);
+
+/* Pipeline_tokenizer_utils.c*/
+void	fill_pipeline_segments(t_pipeline *pipeline, t_token *tokens);
+
+/* post_expander_utils.c*/
+char	**split_by_whitespace_respect_quotes(char *str);
+
+/* post_expander_utils_two.c */
+int	skip_ws(char *s, int i);
+
+/* env_utils_two */
+void		free_env_list(t_env *env);
+char		*get_env_value(t_env *env, char *key);
+void		set_env_value(t_env **env, char *key, char *value);
+void		print_env(t_env *env);
+t_env		*copy_env(char **envp);
 
 #endif

@@ -28,45 +28,10 @@ static int	count_pipes(t_token *tokens)
 	return (count);
 }
 
-static t_token	*copy_token(t_token *original)
-{
-	t_token	*new_token;
-
-	new_token = create_token(original->content, original->type);
-	return (new_token);
-}
-
-static void	add_token_to_segment(t_token **segment_head, t_token *token_to_add)
-{
-	t_token	*current;
-	t_token	*new_token;
-
-	new_token = copy_token(token_to_add);
-	if (!new_token)
-		return ;
-	if (!*segment_head)
-	{
-		*segment_head = new_token;
-		return ;
-	}
-	current = *segment_head;
-	while (current->next)
-		current = current->next;
-	current->next = new_token;
-	new_token->prev = current;
-}
-
-t_pipeline	*split_by_pipes(t_token *tokens)
+static t_pipeline	*init_pipeline(int pipe_count)
 {
 	t_pipeline	*pipeline;
-	t_token		*current;
-	int			pipe_count;
-	int			segment_index;
-	int			i;
 
-	if (!tokens)
-		return (NULL);
-	pipe_count = count_pipes(tokens);
 	pipeline = malloc(sizeof(t_pipeline));
 	if (!pipeline)
 		return (NULL);
@@ -77,23 +42,34 @@ t_pipeline	*split_by_pipes(t_token *tokens)
 		free(pipeline);
 		return (NULL);
 	}
+	return (pipeline);
+}
+
+static void	init_token_lists(t_pipeline *pipeline)
+{
+	int	i;
+
 	i = 0;
 	while (i < pipeline->count)
 	{
 		pipeline->token_lists[i] = NULL;
 		i++;
 	}
-	current = tokens;
-	segment_index = 0;
-	while (current && segment_index < pipeline->count)
-	{
-		if (current->type == TOKEN_PIPE)
-			segment_index++;
-		else
-			add_token_to_segment(&pipeline->token_lists[segment_index],
-				current);
-		current = current->next;
-	}
+}
+
+t_pipeline	*split_by_pipes(t_token *tokens)
+{
+	t_pipeline	*pipeline;
+	int			pipe_count;
+
+	if (!tokens)
+		return (NULL);
+	pipe_count = count_pipes(tokens);
+	pipeline = init_pipeline(pipe_count);
+	if (!pipeline)
+		return (NULL);
+	init_token_lists(pipeline);
+	fill_pipeline_segments(pipeline, tokens);
 	return (pipeline);
 }
 

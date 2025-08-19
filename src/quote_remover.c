@@ -6,19 +6,76 @@
 /*   By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/08/01 00:00:00 by iaktas            #+#    #+#             */
-/*   Updated: 2025/08/11 19:17:59 by iaktas           ###   ########.fr       */
+/*   Updated: 2025/08/17 17:02:21 by iaktas           ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../includes/minishell.h"
 
+#include "minishell.h"
+
+static int	handle_double_quote(char *str, int i, int *in_dq)
+{
+	if (str[i] == '"' && !(*in_dq))
+	{
+		*in_dq = 1;
+		return (i + 1);
+	}
+	if (str[i] == '"' && *in_dq)
+	{
+		*in_dq = 0;
+		return (i + 1);
+	}
+	return (i);
+}
+
+static int	handle_single_quote(char *str, char *res, int i, int *j)
+{
+	if (str[i] == '\'')
+	{
+		i++;
+		while (str[i] && str[i] != '\'')
+		{
+			res[*j] = str[i];
+			(*j)++;
+			i++;
+		}
+		if (str[i] == '\'')
+			i++;
+	}
+	return (i);
+}
+
+static char	*remove_paired_quotes_loop(char *str, char *res)
+{
+	int	i;
+	int	j;
+	int	in_dq;
+
+	i = 0;
+	j = 0;
+	in_dq = 0;
+	while (str[i])
+	{
+		if (str[i] == '"')
+			i = handle_double_quote(str, i, &in_dq);
+		else if (str[i] == '\'' && !in_dq)
+			i = handle_single_quote(str, res, i, &j);
+		else
+		{
+			res[j] = str[i];
+			(j)++;
+			i = i + 1;
+		}
+	}
+	res[j] = '\0';
+	return (res);
+}
+
 static char	*remove_paired_quotes(char *str)
 {
 	char	*result;
-	int		i;
-	int		j;
 	int		len;
-	int		in_double_quote;
 
 	if (!str)
 		return (NULL);
@@ -26,42 +83,7 @@ static char	*remove_paired_quotes(char *str)
 	result = malloc(len + 1);
 	if (!result)
 		return (NULL);
-	i = 0;
-	j = 0;
-	in_double_quote = 0;
-	while (str[i])
-	{
-		if (str[i] == '"' && !in_double_quote)
-		{
-			in_double_quote = 1;
-			i++;
-		}
-		else if (str[i] == '"' && in_double_quote)
-		{
-			in_double_quote = 0;
-			i++;
-		}
-		else if (str[i] == '\'' && !in_double_quote)
-		{
-			i++;
-			while (str[i] && str[i] != '\'')
-			{
-				result[j] = str[i];
-				j++;
-				i++;
-			}
-			if (str[i] == '\'')
-				i++;
-		}
-		else
-		{
-			result[j] = str[i];
-			j++;
-			i++;
-		}
-	}
-	result[j] = '\0';
-	return (result);
+	return (remove_paired_quotes_loop(str, result));
 }
 
 void	remove_quotes_from_tokens(t_token *tokens)

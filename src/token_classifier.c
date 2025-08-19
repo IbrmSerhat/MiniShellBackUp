@@ -21,15 +21,8 @@ static int	is_redirect_token(t_token *token)
 		|| token->type == TOKEN_APPEND);
 }
 
-static void	classify_tokens_in_segment(t_token *segment_head)
+static void	classify_token_in_segment_loop(t_token *current, int *cmd_assigned)
 {
-	t_token	*current;
-	int		cmd_assigned;
-
-	if (!segment_head)
-		return ;
-	current = segment_head;
-	cmd_assigned = 0;
 	while (current)
 	{
 		if (is_redirect_token(current))
@@ -45,13 +38,25 @@ static void	classify_tokens_in_segment(t_token *segment_head)
 			if (!cmd_assigned)
 			{
 				current->type = TOKEN_COMMAND;
-				cmd_assigned = 1;
+				*cmd_assigned = 1;
 			}
 			else
 				current->type = TOKEN_ARGUMENT;
 		}
 		current = current->next;
 	}
+}
+
+static void	classify_tokens_in_segment(t_token *segment_head)
+{
+	t_token	*current;
+	int		cmd_assigned;
+
+	if (!segment_head)
+		return ;
+	current = segment_head;
+	cmd_assigned = 0;
+	classify_token_in_segment_loop(current, &cmd_assigned);
 }
 
 void	classify_pipeline_tokens(t_pipeline *pipeline)

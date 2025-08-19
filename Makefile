@@ -6,7 +6,7 @@
 #    By: iaktas <iaktas@student.42istanbul.com.t    +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2025/07/15 00:00:00 by iaktas            #+#    #+#              #
-#    Updated: 2025/08/15 16:55:08 by iaktas           ###   ########.fr        #
+#    Updated: 2025/08/17 17:15:59 by iaktas           ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,13 +33,18 @@ SRCS		= $(SRCDIR)/main.c \
 			  $(SRCDIR)/improved_expander.c \
 			  $(SRCDIR)/improved_expander_utils.c \
 			  $(SRCDIR)/post_expander.c \
+			  $(SRCDIR)/post_expander_utils.c \
+			  $(SRCDIR)/post_expander_utils_two.c \
 			  $(SRCDIR)/quote_remover.c \
 			  $(SRCDIR)/parser.c \
 			  $(SRCDIR)/parser_utils.c \
 			  $(SRCDIR)/pipeline_tokenizer.c \
+			  $(SRCDIR)/pipeline_tokenizer_utils.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/utils.c \
 			  $(SRCDIR)/eof_check.c \
+			  $(SRCDIR)/env_utils.c \
+			  $(SRCDIR)/env_utils_two.c \
 			  $(SRCDIR)/syntax_check.c \
 			  $(SRCDIR)/check_redirects.c \
 			  $(SRCDIR)/advanced_lexer_utils_two.c \
@@ -55,13 +60,17 @@ LIB_SRCS	= $(SRCDIR)/lexer.c \
 			  $(SRCDIR)/improved_expander.c \
 			  $(SRCDIR)/improved_expander_utils.c \
 			  $(SRCDIR)/post_expander.c \
+			  $(SRCDIR)/post_expander_utils.c \
+			  $(SRCDIR)/post_expander_utils_two.c \
 			  $(SRCDIR)/quote_remover.c \
 			  $(SRCDIR)/parser.c \
 			  $(SRCDIR)/parser_utils.c \
 			  $(SRCDIR)/pipeline_tokenizer.c \
+			  $(SRCDIR)/pipeline_tokenizer_utils.c \
 			  $(SRCDIR)/token_classifier.c \
 			  $(SRCDIR)/utils.c \
 			  $(SRCDIR)/env_utils.c \
+			  $(SRCDIR)/env_utils_two.c \
 			  $(SRCDIR)/eof_check.c \
 			  $(SRCDIR)/syntax_check.c \
 			  $(SRCDIR)/check_redirects.c \
@@ -80,7 +89,10 @@ NORM_FILES = src/advanced_lexer.c \
 			 src/parser.c \
 			 src/parser_utils.c \
 			 src/pipeline_tokenizer.c \
+			 src/pipeline_tokenizer_utils.c \
 			 src/post_expander.c \
+			 src/post_expander_utils.c \
+			 src/post_expander_utils_two.c \
 			 src/quote_remover.c \
 			 src/syntax_check.c \
 			 src/token_classifier.c \
